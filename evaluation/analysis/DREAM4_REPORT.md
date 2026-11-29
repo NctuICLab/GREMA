@@ -1,7 +1,7 @@
 # DREAM4 in silico size 10: GREMA, dynGENIE3 and the permutation control; the source of the data
 
 Question: DREAM4 is the standard simulated benchmark (GeneNetWeaver: network structures taken from E. coli and yeast, mRNA and protein dynamics, noise; the generating model is not the model of GREMA). Does GREMA find the structure there, do the scores come from the regulation, and how does it compare with dynGENIE3?
-Archive: `evaluation/analysis/results/dream4_size10_results.tgz` (see `evaluation/analysis/results/README.md`). Scripts: `dream4_verify_source.py`, `eval_dream4.py`, `dream4_signs.py`.
+Archive: `evaluation/analysis/results/dream4_size10_results.tgz` (see `evaluation/analysis/results/README.md`). Scripts: `dream4_verify_source.py`, `eval_dream4.py`, `dream4_signs.py`, `eval_dream4_slots.py`.
 
 **Answer: on the five 10-gene networks GREMA detects the regulations (AUROC 0.73, the permutation control falls to 0.56), at the level of dynGENIE3 in AUROC (0.74-0.76; the difference is within the noise) and below it in AUPRC (0.36 against 0.51-0.53). The signs of the called edges are right in 95% (57 of 60; signs derived from the knockout data for 27 of the 71 gold edges).**
 
@@ -56,7 +56,26 @@ The sign is known for **27 of the 71 gold edges** (5, 0, 10, 7, 5 in the network
 - On DREAM4 the signs of GREMA are right, as in the other simulations (92-100%) and unlike real IRMA (25-50%). The simple baselines are right too (85-89%): in these data the sign of the association is the sign of the regulation, which is exactly what fails on real IRMA (`SIGN_DIAGNOSIS_REPORT.md`, #35). So the sign problem of real data is not a matter of a generating model that differs from the Hill model (DREAM4 has mRNA and protein and other regulation functions), in agreement with `NONHILL_FORM_REPORT.md` (#34).
 - Limits of this check: only the edges with a clear knockout effect get a sign (27 of 71, none in network 2), and these are the strong regulations, the easiest ones; GREMA calls 20 of the 27; an indirect path can set the derived sign (11 edges are marked).
 
-## 5. What this adds
+## 5. Two regulator slots instead of three (`eval_dream4_slots.py`)
+
+With no prior knowledge a gene has 9 candidates and `round(9/3) = 3` slots; a regulation that is fixed in an iteration keeps its slot and one free slot stays, so the final result can have more: GREMA called 3 regulators for 95 of the 150 genes (15 runs x 10 genes), 4 for 50, 5 for 4, 2 for 1,
+while in the gold standards 12 of the 50 genes have no regulator, 20 have one, 8 two, 5 three and 5 four. The same runs with `GREMA_SLOT_DIV=4` (2 slots), everything else unchanged, 3 runs per network:
+
+| | 3 slots (default) | 2 slots |
+|---|---|---|
+| vote, mean of the runs: AUROC / AUPRC | 0.734 / 0.363 | 0.739 / **0.428** |
+| vote pooled over the 3 runs: AUROC / AUPRC | 0.750 / 0.424 | 0.735 / 0.451 |
+| true edges called per run (of 14.2) | 9.5 (recall 0.67) | 8.6 (recall 0.61) |
+| false regulations called per run | **24.3** (precision 0.28) | **11.2** (precision 0.43) |
+| regulators called per gene | 3 to 5 | 2 (147 of 150 genes), 1 (3) |
+| signs of the called signed true edges | 57 of 60 | 57 of 57 |
+
+Paired over the networks, 2 slots minus 3 slots: AUROC +0.005 +- 0.019, **AUPRC +0.066 +- 0.022** (higher in 4 of 5 networks); pooled vote: AUROC -0.014 +- 0.023, AUPRC +0.027 +- 0.013.
+
+- Two slots halve the false regulations (24.3 to 11.2) for one true edge less (9.5 to 8.6); the AUROC does not change and the AUPRC rises, still below dynGENIE3 (0.51-0.53). This is the trade of the earlier slot tests on IRMA and Hackett (`SSYSTEM_SLOTS_REPORT.md`, `HACKETT_REPORT.md`), now on five networks with a valid control.
+- **The slots are always filled**: every gene gets exactly 2 regulators with 2 slots (3 or more with 3), also the 12 genes that have none. GREMA has no way to say that a gene needs fewer regulators than it has slots; a penalty for an additional regulator, or a threshold on the vote score for the called regulations, would be needed (not implemented).
+
+## 6. What this adds
 
 - A third data set, next to the Hill simulations and Hackett, on which the scores of GREMA come from the regulation: simulated, but with a generating model that is not the model of GREMA (mRNA and protein, other regulation functions), 5 different networks and 5 perturbation series each. GREMA detects there, without an advantage over dynGENIE3.
 - The signs are right there (section 4), for the edges whose sign can be derived from the knockouts. It says nothing about real data or about 100 genes (not run; three inputs must be replaced first).
