@@ -75,7 +75,18 @@ Paired over the networks, 2 slots minus 3 slots: AUROC +0.005 +- 0.019, **AUPRC 
 - Two slots halve the false regulations (24.3 to 11.2) for one true edge less (9.5 to 8.6); the AUROC does not change and the AUPRC rises, still below dynGENIE3 (0.51-0.53). This is the trade of the earlier slot tests on IRMA and Hackett (`SSYSTEM_SLOTS_REPORT.md`, `HACKETT_REPORT.md`), now on five networks with a valid control.
 - **The slots are always filled**: every gene gets exactly 2 regulators with 2 slots (3 or more with 3), also the 12 genes that have none. GREMA has no way to say that a gene needs fewer regulators than it has slots; a penalty for an additional regulator, or a threshold on the vote score for the called regulations, would be needed (not implemented).
 
-## 6. What this adds
+## 6. A threshold on the vote score from the permutation control (`eval_dream4_null.py`)
+
+**The rule, written and committed before the additional control runs were made and before anything was computed** (the gold standard is not used to set it):
+
+- Null distribution of a network: the VOTE_SCORE of the 90 non-self pairs in **10 GREMA runs on experiment-permuted copies** of its data (`permute_replicates.py`, seeds 1-10, the settings of the real runs: 3 slots, no prior knowledge, `-f 1 -g 500`), 900 values.
+- Threshold of the network: the **95th percentile** of that distribution. One percentile, not varied.
+- A regulation that GREMA calls (`+` or `-`) in a run on the real data is **kept when its VOTE_SCORE is above the threshold** of its network; the others are dropped.
+- Reported whatever the outcome, for the 15 real runs with 3 slots: true and false regulations per run, precision and recall before and after, the number of regulators per gene after, and how many regulations stay for the 12 genes that have no regulator.
+  The AUROC and the AUPRC do not depend on a threshold and are not changed by it.
+- Known weakness, stated in advance: the real runs were already looked at (sections 3-5) when this rule was written; the same rule has to be applied unchanged to data that took no part in it before it is recommended.
+
+## 7. What this adds
 
 - A third data set, next to the Hill simulations and Hackett, on which the scores of GREMA come from the regulation: simulated, but with a generating model that is not the model of GREMA (mRNA and protein, other regulation functions), 5 different networks and 5 perturbation series each. GREMA detects there, without an advantage over dynGENIE3.
 - The signs are right there (section 4), for the edges whose sign can be derived from the knockouts. It says nothing about real data or about 100 genes (not run; three inputs must be replaced first).
