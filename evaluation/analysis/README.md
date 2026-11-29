@@ -28,6 +28,7 @@ evaluation/
 | [SIGN_SIMULATION_REPORT.md](SIGN_SIMULATION_REPORT.md) | Signs of GREMA on simulated signed networks: right (92-100%) with the model right and with seven mild misspecifications. | `sign_simulation_results.tgz` |
 | [PROTEIN_REGULATOR_REPORT.md](PROTEIN_REGULATOR_REPORT.md) | Promoter activity measured, protein regulators, a shared driver: collinearity lowers the detection; an opposite direction (cleavage) makes the signs wrong. | `sim_protein_results.tgz` |
 | [SIGNS_REAL_DATA_REPORT.md](SIGNS_REAL_DATA_REPORT.md) | On the real IRMA data only 25-50% of the signs are right; not caused by the amount of data, a delay, an input or a protein-level inhibition, and a linear model is as wrong; a check of the data before the run. | `irma_sign_factors_results.tgz` |
+| [DREAM4_REPORT.md](DREAM4_REPORT.md) | DREAM4 size 10 (5 networks): GREMA detects (AUROC 0.73, permuted 0.56), like dynGENIE3 in AUROC (0.74-0.76) and below it in AUPRC (0.36 against 0.51-0.53). The size-10 inputs are identical to the official data; **the size-100 inputs of the networks 1, 2 and 4 of the repository are damaged**. | `dream4_size10_results.tgz` |
 
 ## Main findings (details and limits in the reports)
 
@@ -46,6 +47,7 @@ evaluation/
 | Simulations | `sim_gen.py` (IRMA topology), `sim_sos.py`, `sim_sos_p.py` (SOS with a hidden / measured LexA protein), `sim_signed_net.py` (random signed networks and variants), `sim_protein_net.py` (protein regulators, shared driver), `sim_irma_like.py` (IRMA-like with three switches) |
 | Other methods and filters | `dyngenie3_runner.py` (needs the dynGENIE3 code, see the report), `lasso_prefilter.py`, `hsic_prefilter.py`, `hill_dictionary.py`, `gp_auto.py`, `gp_v2.py` (Gaussian-process augmentation) |
 | Signs and checks of the data | `eval_signs.py`, `eval_sim_variants.py`, `eval_protein_sims.py`, `eval_irma_like.py`, `eval_signs_real.py`, `linear_signs_irma.py`, `check_data.py` |
+| DREAM4 | `dream4_verify_source.py` (the DREAM4 files of the repository against the Bioconductor copy), `eval_dream4.py` |
 
 Python scripts need numpy, scipy and scikit-learn; `hsic_prefilter.py` also pyHSICLasso; `dyngenie3_runner.py` needs the dynGENIE3 code and was run in a pixi environment (see `METHODS_REPORT.md`).
 
@@ -69,6 +71,7 @@ The versioned part is `results/*.tgz` (the result files and the inputs needed to
 | `runs/irma` | IRMA: `baseline/` (the first runs: fixed seeds, prefix of the time series, perturbation sets, GP augmentation), `pt/` (perturbation sets T2, job lists `t2*_jobs.txt`), `gen/`, `gen500/` (generations T3, job lists `t3_*_jobs.txt`) | `IRMA_REPORT.md`, `HANDOFF.md` |
 | `runs/hackett_first` | the downloaded GEO page of the first Hackett exploration (`geo_page.html`) | `HACKETT_REPORT.md` |
 | `runs/archive_staging` | the staging folders (`pack*`, `unpack*`) from which the archives in `results/` were made and checked; nothing here is needed to continue | `results/README.md` |
+| `runs/dream4_size10`, `external/dream4_bioc` | the DREAM4 size-10 runs (GREMA, dynGENIE3, permuted controls); the Bioconductor package DREAM4 1.28.0 with the official text files | `DREAM4_REPORT.md` |
 | `logs/` | the launcher logs (`*.out`) | |
 
 

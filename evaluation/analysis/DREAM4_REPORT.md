@@ -1,0 +1,52 @@
+# DREAM4 in silico size 10: GREMA, dynGENIE3 and the permutation control; the source of the data
+
+Question: DREAM4 is the standard simulated benchmark (GeneNetWeaver: network structures taken from E. coli and yeast, mRNA and protein dynamics, noise; the generating model is not the model of GREMA). Does GREMA find the structure there, do the scores come from the regulation, and how does it compare with dynGENIE3?
+Archive: `evaluation/analysis/results/dream4_size10_results.tgz` (see `evaluation/analysis/results/README.md`). Scripts: `dream4_verify_source.py`, `eval_dream4.py`.
+
+**Answer: on the five 10-gene networks GREMA detects the regulations (AUROC 0.73, the permutation control falls to 0.56), at the level of dynGENIE3 in AUROC (0.74-0.76; the difference is within the noise) and below it in AUPRC (0.36 against 0.51-0.53).**
+
+## 1. The source of the data (`dream4_verify_source.py`)
+
+The repository does not say where its DREAM4 files come from (added in 2019-2020). They were compared with an independent public copy: the Bioconductor data package DREAM4 1.28.0 (Bioconductor 3.13; `inst/extdata/lightlyProcessedDownloadedData.tar.gz` holds the text files of the challenge).
+
+- **Size 10, networks 1-5: identical.** 5 series of 21 time points (times 0 to 1000, step 50), the largest difference of a value is 0, the gold standards have the same 15, 16, 15, 13, 12 edges. In every series a perturbation is applied in the first half and removed in the second (the description of the challenge).
+- **Size 100: three of the five files of the repository are damaged** (not used here): network 1 has 15 cells that differ from the official file (for example `6898396` for `0.6898396`), network 2 has 1,133 and network 4 has 2,200 (of 21,000 each); the networks 3 and 5 are identical (the two header lines of network 5 have trailing tabs). The gold standards of size 100 are identical for all five networks (176, 249, 195, 211, 193 edges).
+  **The size-100 inputs of the networks 1, 2 and 4 must be replaced by the official files before they are used, and the stored results `output/Dream4_100_{1,2,4}` should not be cited.**
+
+## 2. Runs (rules fixed before the runs)
+
+GREMA: HFODE, no prior knowledge (`input/insilico_size10_no_prior_knowledge.txt`), `-f 1 -g 500`, default slots, 3 runs per network; the experiment-permutation control (`permute_replicates.py`, 2 permuted copies per network, 1 run each).
+dynGENIE3 (RF and ET, 5 seeds; 10 permuted copies per network for RF). \|Pearson\| of the two profiles (all series joined). Directed gold standard, 90 non-self pairs per network; AUROC / AUPRC, mean of the 5 networks; random AUPRC 0.158.
+
+## 3. Results
+
+| Method | net 1 | net 2 | net 3 | net 4 | net 5 | mean AUROC / AUPRC |
+|---|---|---|---|---|---|---|
+| GREMA vote (mean of the 3 runs) | 0.802 | 0.615 | 0.695 | 0.810 | 0.746 | **0.734 / 0.363** |
+| GREMA vote pooled over the 3 runs | 0.817 | 0.634 | 0.719 | 0.814 | 0.764 | 0.750 / 0.424 |
+| GREMA confidence level | 0.745 | 0.570 | 0.634 | 0.825 | 0.765 | 0.708 / 0.298 |
+| dynGENIE3 RF | 0.745 | 0.653 | 0.700 | 0.747 | 0.876 | 0.744 / **0.513** |
+| dynGENIE3 ET | 0.762 | 0.691 | 0.705 | 0.783 | 0.880 | 0.764 / **0.527** |
+| \|Pearson\| | 0.674 | 0.578 | 0.619 | 0.666 | 0.732 | 0.654 / 0.311 |
+| GREMA vote, experiments permuted | 0.511 | 0.576 | 0.511 | 0.519 | 0.682 | 0.560 / 0.206 |
+| dynGENIE3 RF, experiments permuted | 0.605 | 0.580 | 0.620 | 0.618 | 0.563 | 0.597 / 0.261 |
+| stored result of the repository (confidence, before the bug fixes) | 0.744 | 0.683 | 0.687 | 0.830 | 0.753 | 0.739 / 0.312 |
+
+(AUROC per network; the last column AUROC / AUPRC.)
+
+- **The scores come from the regulation**: with the experiments permuted GREMA falls from 0.73 to 0.56 and dynGENIE3 from 0.74 to 0.60. DREAM4 is a valid benchmark for the detection (like Hackett, unlike SOS).
+- **GREMA against dynGENIE3**: paired over the networks, AUROC of GREMA minus RF -0.011 +- 0.035, minus ET -0.031 +- 0.033 (GREMA higher in 2 of 5 networks in both): no difference that can be told. **The AUPRC of dynGENIE3 is clearly higher** (0.51-0.53 against 0.36; 0.42 for the pooled vote): its best-ranked pairs are more often true.
+  GREMA calls 9.5 of the 14.2 true edges per run and 24.3 false ones: with three slots per gene it calls about 34 regulations for 14 true ones.
+- GREMA is better than the correlation (0.73 against 0.65), and pooling the vote of 3 runs helps a little (+0.016 AUROC, +0.06 AUPRC).
+- The stored results of the repository (made before the bug fixes of 2026, confidence level only) give the same picture (0.739 against 0.708 for the confidence level now; not the same runs, the difference is within the run-to-run variation).
+
+## 4. What this adds
+
+- A third data set, next to the Hill simulations and Hackett, on which the scores of GREMA come from the regulation: simulated, but with a generating model that is not the model of GREMA (mRNA and protein, other regulation functions), 5 different networks and 5 perturbation series each. GREMA detects there, without an advantage over dynGENIE3.
+- It says nothing about the signs (this gold standard has none), about real data, or about 100 genes (not run; the inputs must be replaced first).
+
+## Limits
+
+- 5 networks of 10 genes, 3 GREMA runs each (the sd between runs is not shown; the differences between the networks, 0.62-0.81, are larger than between the methods); the permutation control of GREMA has 2 copies per network.
+- No prior knowledge, default slots, equal time steps, the perturbation of each series not given as an input (`-input` could describe it: applied in the first half, removed in the second; not tried).
+- dynGENIE3 was run with the time points as equal steps and its default parameters.
