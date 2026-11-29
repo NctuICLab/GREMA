@@ -86,9 +86,20 @@ Paired over the networks, 2 slots minus 3 slots: AUROC +0.005 +- 0.019, **AUPRC 
   The AUROC and the AUPRC do not depend on a threshold and are not changed by it.
 - Known weakness, stated in advance: the real runs were already looked at (sections 3-5) when this rule was written; the same rule has to be applied unchanged to data that took no part in it before it is recommended.
 
+**Result: the rule fails.** With the 10 permuted runs of every network (50 runs, 900 null values per network) the 95th percentile of the null is **1.000 in all five networks**, the largest value a vote score can take, so no regulation is above it: of the 9.5 true and 24.3 false regulations called per run, 0 are kept.
+
+Why (a description made after the result, not a new rule): the vote score is **not calibrated**, it saturates on data without regulation.
+- On the permuted data 12.1% of all pairs have a vote of 1.000 (20.5% are at 0.9 or more; the percentiles 50 / 75 / 90 are 0.19 / 0.80 / 1.00), and GREMA calls **33.2 regulations per run there, as many as on the real data** (33.8), a third of them with a vote of 1.000.
+- On the real data 37% of the true pairs and 9% of the false pairs have a vote of 1.000; among the called regulations 56% of the true and 28% of the false ones.
+So the vote separates true from false pairs on average (that is the AUROC of 0.73, against 0.56 on permuted data), but its upper end does not: a vote of 1.000 means that all the GA runs chose that regulator for the gene, which also happens when the data carry no regulation, because every gene must fill its slots with some regulator and the best-fitting one is chosen consistently.
+A threshold on the vote of a single run therefore cannot tell a regulation from a consistently chosen stand-in, and **GREMA calls about as many regulations on data without regulation as on real data**. A lower percentile was not tried (it would be a choice made after seeing the result).
+
+What would be needed instead (not done): a score that is compared with the null **for the same pair or the same gene** (how much better the fit of the gene is with the regulator than without, against the same quantity on permuted data), or a penalty for an additional regulator inside the fit. Both are changes of the method, not of a threshold.
+
 ## 7. What this adds
 
 - A third data set, next to the Hill simulations and Hackett, on which the scores of GREMA come from the regulation: simulated, but with a generating model that is not the model of GREMA (mRNA and protein, other regulation functions), 5 different networks and 5 perturbation series each. GREMA detects there, without an advantage over dynGENIE3.
+- GREMA calls as many regulations on experiment-permuted data as on the real data (33 per run), and a threshold on the vote score from the permutation control keeps nothing (section 6): the list of called regulations has no control of false positives; only the ranking carries the information.
 - The signs are right there (section 4), for the edges whose sign can be derived from the knockouts. It says nothing about real data or about 100 genes (not run; three inputs must be replaced first).
 
 ## Limits
