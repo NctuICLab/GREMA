@@ -1,9 +1,9 @@
 # DREAM4 in silico size 10: GREMA, dynGENIE3 and the permutation control; the source of the data
 
 Question: DREAM4 is the standard simulated benchmark (GeneNetWeaver: network structures taken from E. coli and yeast, mRNA and protein dynamics, noise; the generating model is not the model of GREMA). Does GREMA find the structure there, do the scores come from the regulation, and how does it compare with dynGENIE3?
-Archive: `evaluation/analysis/results/dream4_size10_results.tgz` (see `evaluation/analysis/results/README.md`). Scripts: `dream4_verify_source.py`, `eval_dream4.py`.
+Archive: `evaluation/analysis/results/dream4_size10_results.tgz` (see `evaluation/analysis/results/README.md`). Scripts: `dream4_verify_source.py`, `eval_dream4.py`, `dream4_signs.py`.
 
-**Answer: on the five 10-gene networks GREMA detects the regulations (AUROC 0.73, the permutation control falls to 0.56), at the level of dynGENIE3 in AUROC (0.74-0.76; the difference is within the noise) and below it in AUPRC (0.36 against 0.51-0.53).**
+**Answer: on the five 10-gene networks GREMA detects the regulations (AUROC 0.73, the permutation control falls to 0.56), at the level of dynGENIE3 in AUROC (0.74-0.76; the difference is within the noise) and below it in AUPRC (0.36 against 0.51-0.53). The signs of the called edges are right in 95% (57 of 60; signs derived from the knockout data for 27 of the 71 gold edges).**
 
 ## 1. The source of the data (`dream4_verify_source.py`)
 
@@ -40,10 +40,26 @@ dynGENIE3 (RF and ET, 5 seeds; 10 permuted copies per network for RF). \|Pearson
 - GREMA is better than the correlation (0.73 against 0.65), and pooling the vote of 3 runs helps a little (+0.016 AUROC, +0.06 AUPRC).
 - The stored results of the repository (made before the bug fixes of 2026, confidence level only) give the same picture (0.739 against 0.708 for the confidence level now; not the same runs, the difference is within the run-to-run variation).
 
-## 4. What this adds
+## 4. Signs (`dream4_signs.py`): right for 95% of the called edges whose sign can be derived
+
+The gold standard of DREAM4 has no signs. They were derived from the **knockout data of the same challenge** (`wildtype.tsv`, `knockouts.tsv`, `knockdowns.tsv` of the Bioconductor copy), independently of the time series, with a rule fixed before the signs of GREMA were looked at:
+for a gold edge A -> B, B lower after the knockout of A = activation, B higher = repression; the sign counts as known when the change is at least twice the noise (0.091 = the sd of the change of the genes that cannot be reached from the knocked-out gene, 250 pairs; threshold 0.182) and the knockdown changes B in the same direction.
+The sign is known for **27 of the 71 gold edges** (5, 0, 10, 7, 5 in the networks 1-5; 11 activating, 16 repressing; 11 of them have another directed path from A to B that can add an indirect effect). Files: `evaluation/gold_standards/10_signs_from_knockouts/`.
+
+| | sign right |
+|---|---|
+| **GREMA** (the 3 runs of every network; signed true edges that are called) | **57 of 60 (95%)**; 19 of the 20 different edges (the same edge of network 3 is wrong in all 3 runs); edges without another directed path 33 of 36 (92%) |
+| sign of the Pearson correlation of the two time courses (all 27 signed edges) | 24 of 27 (89%) |
+| sign of the lag-1 regression coefficient (all 27) | 23 of 27 (85%) |
+| every edge `+` / random | 41% / 50% |
+
+- On DREAM4 the signs of GREMA are right, as in the other simulations (92-100%) and unlike real IRMA (25-50%). The simple baselines are right too (85-89%): in these data the sign of the association is the sign of the regulation, which is exactly what fails on real IRMA (`SIGN_DIAGNOSIS_REPORT.md`, #35). So the sign problem of real data is not a matter of a generating model that differs from the Hill model (DREAM4 has mRNA and protein and other regulation functions), in agreement with `NONHILL_FORM_REPORT.md` (#34).
+- Limits of this check: only the edges with a clear knockout effect get a sign (27 of 71, none in network 2), and these are the strong regulations, the easiest ones; GREMA calls 20 of the 27; an indirect path can set the derived sign (11 edges are marked).
+
+## 5. What this adds
 
 - A third data set, next to the Hill simulations and Hackett, on which the scores of GREMA come from the regulation: simulated, but with a generating model that is not the model of GREMA (mRNA and protein, other regulation functions), 5 different networks and 5 perturbation series each. GREMA detects there, without an advantage over dynGENIE3.
-- It says nothing about the signs (this gold standard has none), about real data, or about 100 genes (not run; the inputs must be replaced first).
+- The signs are right there (section 4), for the edges whose sign can be derived from the knockouts. It says nothing about real data or about 100 genes (not run; three inputs must be replaced first).
 
 ## Limits
 
