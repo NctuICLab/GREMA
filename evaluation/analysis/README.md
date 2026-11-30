@@ -89,6 +89,8 @@ The versioned part is `results/*.tgz` (the result files and the inputs needed to
 | `runs/hmsc` | the hMSC feasibility trial: `runx2/`, `multi/`, `multi150/` (inputs, GREMA runs `runs/`, dynGENIE3 `dyn_rf*`, time-shuffled inputs `shuf/`) | `HMSC_FEASIBILITY_REPORT.md` |
 | `external/trrust` | TRRUST v2 human TF -> gene pairs (public download, https://www.grnpedia.org/trrust/data/trrust_rawdata.human.tsv) | `HMSC_FEASIBILITY_REPORT.md` |
 | `runs/dream4_size10`, `external/dream4_bioc` | the DREAM4 size-10 runs (GREMA, dynGENIE3, permuted controls); the Bioconductor package DREAM4 1.28.0 with the official text files | `DREAM4_REPORT.md` |
+| `runs/sim_input`, `runs/irma/input_example`, `runs/sos/input_dose` | the tests of the external input: the simulation with a known input, IRMA with the medium, SOS with the UV dose | `INPUT_TERM_REPORT.md` |
+| `runs/sim_nonhill`, `runs/sim_augment`, `runs/irma/sign_diagnosis` | the simulations with non-Hill regulation functions; augmented against real series; IRMA with the true structure told | `NONHILL_FORM_REPORT.md`, `AUGMENTATION_REPORT.md`, `SIGN_DIAGNOSIS_REPORT.md` |
 | `logs/` | the launcher logs (`*.out`) | |
 
 
