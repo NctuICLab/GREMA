@@ -28,6 +28,7 @@ my $n_max = 4;	# bound of the Hill coefficients n_ij of HFODE: -n_max <= n_ij <=
 my $noise_degree = 0;	# standard deviation of that noise, relative to the value
 my $select_top_no = 5;#number of top runs that vote for a regulation
 my $h_know_file;#S-system only
+my $penalty = "none";	# cost of every regulator in the fitness of HFODE: none, bic or aic
 my $input_list = "";	# names of the rows of the profile that are external inputs (HFODE only), comma separated
 my %is_input;	# input name => 1
 my $n_fit = 0;	# number of fitted genes (the targets); the variables are the fitted genes G.. followed by the inputs
@@ -50,6 +51,8 @@ Options:
 	-perturb	[No] number of extra series made from the data by adding noise (HFODE only), default 0
 	-noise	[value] ex: 0.05 standard deviation of that noise relative to the value, needed with -perturb
 	-nmax	[value] HFODE only: bound of the Hill coefficients, -value <= n <= value, default is 4
+	-penalty	[none|bic|aic] HFODE only: a cost for every regulator of a gene in the fitness (the BIC or the AIC of the squared error), so that a gene can
+		have fewer regulators than regulator slots, also none; default is none (the regulator slots are always filled)
 	-input	[list] HFODE only: names of the rows of the profile that are external inputs (a stimulus given for every series, not fitted, ex: U1,U2); an input can regulate a gene
 		(write it in the TF column of the knowledge file) but is never a target; the values must be on the scale of the genes (0.01 to 1); not with -perturb
 	-time	[list] HFODE only: sampling times of the time points, comma separated and increasing, ex: 0,5,10,15,20,30,45,90; default: equal steps of 1
@@ -272,6 +275,7 @@ sub generate_config {
 		print CONF "time_points ".join(" ",map { sprintf("%.10g",$_/$time_unit) } @tp)."\n";
 	}
 	print CONF "add_perturbation yes ".$perturb_no." ".$noise_degree."\n" if($perturb_no > 0);
+	print CONF "penalty ".$penalty."\n" if($penalty ne "none");
 	print CONF "nochange 1000\n";
 	if($model eq "HFODE"){
 		print CONF "delta_t 1\n";
@@ -722,6 +726,7 @@ sub main {
 	print LOG "Inputs:".join(",",map { $gene_index{$_} } ($n_fit..($total_gene-1)))."\n" if($total_gene > $n_fit);
 	print LOG "Total repeat:".$total_repeat."\nTotal data points:".$total_data_points."\n";
 	print LOG "Use know init:".$use_knowledge."\nUse config:".$config."\nUse input data:".$expression."\n";
+	print LOG "Use penalty:".$penalty."\n" if($penalty ne "none");
 	print LOG "Use Fitness".$fitness_type."\nUse threads:".$threads."\nUse generation:".$generation_no."\nUse CC:".$cc."\nUse min:".$min."\n";
 	close LOG;
 
@@ -792,6 +797,7 @@ GetOptions(
 	'nmax=f'	=>\$n_max,
 	'time=s'	=>\$time_list,
 	'input=s'	=>\$input_list,
+	'penalty=s'	=>\$penalty,
 	'tunit=f'	=>\$time_unit,
 	'h'	=>\$help,
 ); 
@@ -824,6 +830,14 @@ if($input_list ne ""){
 		print STDERR "-input needs at least one name\n";
 		Usage();die;
 	}
+}
+if($penalty ne "none" && $penalty ne "bic" && $penalty ne "aic"){
+	print STDERR "-penalty must be none, bic or aic\n";
+	Usage();die;
+}
+if($penalty ne "none" && $model ne "HFODE"){
+	print STDERR "-penalty is only supported with the HFODE model\n";
+	Usage();die;
 }
 if($time_unit <= 0){
 	print STDERR "-tunit must be > 0\n";
