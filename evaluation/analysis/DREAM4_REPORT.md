@@ -126,7 +126,19 @@ What would be needed instead (not done): a score that is compared with the null 
 - The calibration that was announced (each permuted run against the other nine) gives 10.0%, but **it is 10% by construction** (exactly one of the ten exchangeable runs is the lowest) and says nothing; it should not have been listed as a check. The specificity on the 36 gene-runs without a regulator is the only evidence on false positives, and it uses the gold standard.
 - Not tried (they would be choices after the result): a less strict rule, more null runs for a finer p value, a per-regulator version (the gain of the fit from one regulator against the same gain on permuted data), which is what the list would need.
 
-## 8. What this adds
+## 8. Is a called regulator needed? A conditional permutation test for every called regulation (`dream4_perreg_fit.py`, `eval_dream4_perreg.py`)
+
+**The rule, written and committed before any of these fits was made** (new fits of single genes with the solver; the gold standard is not used in the rule):
+
+- For every real run (the 15 runs with 3 slots), every gene i and the regulators R_i that GREMA calls for it (`+` or `-`): the structure is fixed to R_i (each member `?` with its own slot, every other pair 0) and gene i is fitted again (30 GA runs, `-f 1 -g 500`); **F_real = the lowest fitness**.
+- For every regulator j in R_i, 10 times: the series of j are **exchanged between the 5 experiments** by a random permutation that is not the identity (gene i and the other regulators stay as they are), gene i is fitted with the same structure, F_k = the lowest fitness.
+- **The regulation j -> i is kept when F_real is lower than all 10 F_k** (one-sided p = 0.09): the real series of j fit the gene better than the series of j from the wrong experiments. One rule, not varied.
+- Reported whatever the outcome: of the called true and false regulations how many are kept; true and false regulations per run, precision, recall and F1 before and after; the AUROC of z = (mean of F_k - F_real) / sd of F_k for true against false among the called regulations; the regulators per gene after; what stays for the 12 genes without a regulator;
+  and, as a description, which kind of false regulations are kept (the reverse of a true edge, a gene with a directed path to the target, two targets of a common regulator, others).
+- Known weaknesses, stated in advance: the test is conditional on the structure that GREMA found (a missing true regulator is not recovered); a regulator that is informative without being a direct regulator (reverse, indirect, a common cause) can pass, so the kept false regulations are not expected to be at 9%; there is **no check of the false-positive rate without the gold standard** (the one of section 7 was empty);
+  10 permutations give a coarse p value, and the GA noise of a single fit enters the comparison.
+
+## 9. What this adds
 
 - A third data set, next to the Hill simulations and Hackett, on which the scores of GREMA come from the regulation: simulated, but with a generating model that is not the model of GREMA (mRNA and protein, other regulation functions), 5 different networks and 5 perturbation series each. GREMA detects there, without an advantage over dynGENIE3.
 - GREMA calls as many regulations on experiment-permuted data as on the real data (33 per run), and a threshold on the vote score from the permutation control keeps nothing (section 6): the list of called regulations has no control of false positives; only the ranking carries the information.
