@@ -119,4 +119,8 @@ The TFs ranked 11-20 (`hackett_prep.py ... --skip-tfs 10`): `inputs/` (`expressi
 `hmsc/multi150/runs/<atac_r1-5|all_r1-3|shuf1-3_atac>/out/final_results.txt`, `shuf/expression_shuf*.txt` (time-shuffled inputs), `dyn_rf/`, `dyn_rf_atac/` (dynGENIE3, 5 seeds).
 `python3 evaluation/analysis/scripts/eval_runs.py --gold hmsc/multi150/gold3.tsv "all=hmsc/multi150/runs/all_r*/out/final_results.txt" ...` gives the table of the report; `hmsc_baselines.py hmsc/multi150`, `hmsc_time_control.py` and `hmsc_diagnose.py` the other numbers.
 The raw RNA-seq and ATAC-seq data are internal and not in the repository.
+## `irma_predict_results.tgz` (prediction of one IRMA condition from the other, see `evaluation/analysis/IRMA_PREDICTION_REPORT.md`)
+
+`irma_predict/<on|off>_<def|div2>_r<1-5>/out/{G1..G5.txt,final_results.txt}` (30 runs per gene: b, TransMax, n(1..5), k(1..5), degrade, fitness, one trailing field) and `jobs.txt`.
+`python3 evaluation/analysis/scripts/predict_irma.py <unpacked>/irma_predict` prints the table of the report (it reads the IRMA inputs of `input/IRMA`).
 

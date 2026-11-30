@@ -29,6 +29,7 @@ evaluation/
 | [PROTEIN_REGULATOR_REPORT.md](PROTEIN_REGULATOR_REPORT.md) | Promoter activity measured, protein regulators, a shared driver: collinearity lowers the detection; an opposite direction (cleavage) makes the signs wrong. | `sim_protein_results.tgz` |
 | [SIGNS_REAL_DATA_REPORT.md](SIGNS_REAL_DATA_REPORT.md) | On the real IRMA data only 25-50% of the signs are right; not caused by the amount of data, a delay, an input or a protein-level inhibition, and a linear model is as wrong; a check of the data before the run. | `irma_sign_factors_results.tgz` |
 | [HMSC_FEASIBILITY_REPORT.md](HMSC_FEASIBILITY_REPORT.md) | Can GREMA build a GRN from the internal hMSC time series (RNA-seq + ATAC-seq footprints, 1 series of 5 points)? No: nothing that uses the dynamics recovers the 11 TRRUST pairs; a footprint prior is weakly informative (odds ratio 2.7); changes that could matter. | `hmsc_feasibility_results.tgz` |
+| [IRMA_PREDICTION_REPORT.md](IRMA_PREDICTION_REPORT.md) | Does the model fitted on IRMA switch-on predict switch-off (and the reverse)? No: skill -4.7 free-running, worse than persistence; in-sample 0.95. The model has no external input. | `irma_predict_results.tgz` |
 
 ## Main findings (details and limits in the reports)
 
@@ -48,6 +49,7 @@ evaluation/
 | Other methods and filters | `dyngenie3_runner.py` (needs the dynGENIE3 code, see the report), `lasso_prefilter.py`, `hsic_prefilter.py`, `hill_dictionary.py`, `gp_auto.py`, `gp_v2.py` (Gaussian-process augmentation) |
 | Signs and checks of the data | `eval_signs.py`, `eval_sim_variants.py`, `eval_protein_sims.py`, `eval_irma_like.py`, `eval_signs_real.py`, `linear_signs_irma.py`, `check_data.py` |
 | hMSC (RNA-seq + ATAC-seq) | `hmsc_prep.py` (inputs, TRRUST gold standard, footprint prior), `hmsc_prior_enrichment.py`, `hmsc_baselines.py`, `hmsc_time_control.py`, `hmsc_diagnose.py` |
+| Prediction | `predict_irma.py` (free-running simulation of the fitted HFODE model on another condition, baselines) |
 
 Python scripts need numpy, scipy and scikit-learn; `hsic_prefilter.py` also pyHSICLasso; `dyngenie3_runner.py` needs the dynGENIE3 code and was run in a pixi environment (see `METHODS_REPORT.md`).
 
@@ -69,6 +71,7 @@ The versioned part is `results/*.tgz` (the result files and the inputs needed to
 | `runs/sim_signed`, `runs/sim_protein`, `runs/sim_irma_signs`, `runs/sim_irma_like` | the simulated signed networks and their variants, the protein regulators with a shared driver, the IRMA-topology and the IRMA-like simulations | `SIGN_SIMULATION_REPORT.md`, `PROTEIN_REGULATOR_REPORT.md`, `SIGNS_REAL_DATA_REPORT.md` |
 | `runs/sos` | SOS with 4 experiments: `sos4` (`-f 1`, `-f 3`, first batch, job list `t1_jobs.txt`), `sos4_slot1`, `sos4_slot4`, `sos4_g1000`, `sos4_selfrep` (regulator slots, 1000 generations, LexA self-repression fixed), the SOS simulations `sim_sos`, `sim_sos_p`, and `first_runs/` (the 1-experiment and 4-experiment runs of the first analysis) | `SOS_REPORT.md`, `PROTEIN_REGULATOR_REPORT.md` |
 | `runs/irma` | IRMA: `baseline/` (the first runs: fixed seeds, prefix of the time series, perturbation sets, GP augmentation), `pt/` (perturbation sets T2, job lists `t2*_jobs.txt`), `gen/`, `gen500/` (generations T3, job lists `t3_*_jobs.txt`) | `IRMA_REPORT.md`, `HANDOFF.md` |
+| `runs/irma/predict` | the IRMA runs of the prediction test (switch-on and switch-off, default slots and two slots, 5 runs each) | `IRMA_PREDICTION_REPORT.md` |
 | `runs/hackett_first` | the downloaded GEO page of the first Hackett exploration (`geo_page.html`) | `HACKETT_REPORT.md` |
 | `runs/archive_staging` | the staging folders (`pack*`, `unpack*`) from which the archives in `results/` were made and checked; nothing here is needed to continue | `results/README.md` |
 | `runs/hmsc` | the hMSC feasibility trial: `runx2/`, `multi/`, `multi150/` (inputs, GREMA runs `runs/`, dynGENIE3 `dyn_rf*`, time-shuffled inputs `shuf/`) | `HMSC_FEASIBILITY_REPORT.md` |
