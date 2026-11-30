@@ -138,4 +138,9 @@ and `dyn/<form>_s<series>/seed<k>/seed<m>/final_results.txt` (dynGENIE3, random 
 
 `irma_sign_diagnosis/know/` (`irma_oracle_knowledge.py`: `know_unknown_signs.txt` and `know_loo_<TF>_<GENE>.txt`), `runs/<on|off>_<unknown_signs|loo_<TF>_<GENE>>_r<1-5>/out/final_results.txt` (GREMA, `-f 1 -g 500`), `jobs.txt`.
 `python3 evaluation/analysis/scripts/eval_irma_oracle.py <unpacked>/irma_sign_diagnosis/runs` prints the table of the report; `irma_sign_oracle_linear.py --grema <unpacked>/irma_sign_diagnosis/runs` the regression and the comparison with GREMA.
+## `sim_augment_results.tgz` (augmented data against real series, see `evaluation/analysis/AUGMENTATION_REPORT.md`)
+
+`sim_augment/seed<1-5>/` (`sim_aug_prep.py`: `s1.txt` .. `s4.txt`, `heldout.txt`, `know.txt`, `gold.tsv`, `signs.tsv`, `gp/in_<0-9>.txt` = the GP samples of `s1.txt`) and
+`runs/seed<k>_<s1|s2|s3|s4|p3|p9|gp0..gp9>/out/{G*.txt,final_results.txt}` (GREMA, `-f 1 -g 500`; `p3`, `p9` = `s1.txt` with `-perturb 3` / `-perturb 9 -noise 0.03`), `jobs.txt`.
+`python3 evaluation/analysis/scripts/eval_augment.py <unpacked>/sim_augment` prints the table of the report.
 

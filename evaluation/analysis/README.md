@@ -33,6 +33,7 @@ evaluation/
 | [INPUT_TERM_DESIGN.md](INPUT_TERM_DESIGN.md), [INPUT_TERM_REPORT.md](INPUT_TERM_REPORT.md) | An external input for HFODE (`-input`): design, implementation and tests. Works on simulated data with a known input (input edges AUROC 0.95, signs 15/15, held-out condition skill 0.92); no improvement on real IRMA and SOS. | `input_term_results.tgz` |
 | [NONHILL_FORM_REPORT.md](NONHILL_FORM_REPORT.md) | Is the limit of GREMA the Hill form or the data? Simulations with an OR gate, non-monotone, delayed (protein stage) and linear regulation: with 4 series the Hill fit tolerates all but the delay; with 1 series the misspecified forms lose 0.09-0.22 AUROC. | `sim_nonhill_results.tgz` |
 | [SIGN_DIAGNOSIS_REPORT.md](SIGN_DIAGNOSIS_REPORT.md) | Why are the signs wrong on real IRMA? With the true structure told GREMA is right for only 43-50% of the signs, the sign is the same in every GA run and equals the sign of a linear regression (14/14), and it flips between switch-on and switch-off for 4 of 7 edges: the cause is the data, not the model. | `irma_sign_diagnosis_results.tgz` |
+| [AUGMENTATION_REPORT.md](AUGMENTATION_REPORT.md) | Can augmented data (`-perturb`, GP samples) take the place of real series? No (simulation with a known truth): one more real series gives +0.10 AUROC, the best augmentation +0.04 and an unstable prediction. | `sim_augment_results.tgz` |
 
 ## Main findings (details and limits in the reports)
 
@@ -56,6 +57,7 @@ evaluation/
 | External input | `make_input.py` (input rows from a table of start times and levels), `grema_simulate.py` (simulate a fitted model for a new condition), `sim_input_net.py`, `eval_input_sim.py` (simulation with a known input), `prep_sos_input.py`, `eval_sos_input.py` (SOS with the UV dose), `check_input_regression.sh` (no change without `-input`), `check_data.py --input` |
 | Non-Hill forms | `sim_nonhill.py` (the IRMA topology with an OR gate, a bell, a protein stage or linear regulation), `eval_nonhill.py` |
 | Sign diagnosis | `irma_oracle_knowledge.py` (IRMA knowledge files with the true structure), `eval_irma_oracle.py`, `irma_sign_oracle_linear.py` (regression with the true structure; `--grema` compares it with GREMA) |
+| Augmentation | `sim_aug_prep.py` (a signed network with 5 series: real data s1-s4 and a held-out series), `eval_augment.py` (with `gp_v2.py` and `-perturb`) |
 
 Python scripts need numpy, scipy and scikit-learn; `hsic_prefilter.py` also pyHSICLasso; `dyngenie3_runner.py` needs the dynGENIE3 code and was run in a pixi environment (see `METHODS_REPORT.md`).
 
