@@ -1,7 +1,7 @@
 # DREAM4 in silico size 10: GREMA, dynGENIE3 and the permutation control; the source of the data
 
 Question: DREAM4 is the standard simulated benchmark (GeneNetWeaver: network structures taken from E. coli and yeast, mRNA and protein dynamics, noise; the generating model is not the model of GREMA). Does GREMA find the structure there, do the scores come from the regulation, and how does it compare with dynGENIE3?
-Archive: `evaluation/analysis/results/dream4_size10_results.tgz` (see `evaluation/analysis/results/README.md`). Scripts: `dream4_verify_source.py`, `eval_dream4.py`, `dream4_signs.py`, `eval_dream4_slots.py`, `eval_dream4_null.py`, `eval_dream4_genefit.py`.
+Archive: `evaluation/analysis/results/dream4_size10_results.tgz` (see `evaluation/analysis/results/README.md`). Scripts: `dream4_verify_source.py`, `eval_dream4.py`, `dream4_signs.py`, `eval_dream4_slots.py`, `eval_dream4_null.py`, `eval_dream4_genefit.py`, `dream4_perreg_fit.py`, `eval_dream4_perreg.py`.
 
 **Answer: on the five 10-gene networks GREMA detects the regulations (AUROC 0.73, the permutation control falls to 0.56), at the level of dynGENIE3 in AUROC (0.74-0.76; the difference is within the noise) and below it in AUPRC (0.36 against 0.51-0.53). The signs of the called edges are right in 95% (57 of 60; signs derived from the knockout data for 27 of the 71 gold edges).**
 
@@ -138,11 +138,32 @@ What would be needed instead (not done): a score that is compared with the null 
 - Known weaknesses, stated in advance: the test is conditional on the structure that GREMA found (a missing true regulator is not recovered); a regulator that is informative without being a direct regulator (reverse, indirect, a common cause) can pass, so the kept false regulations are not expected to be at 9%; there is **no check of the false-positive rate without the gold standard** (the one of section 7 was empty);
   10 permutations give a coarse p value, and the GA noise of a single fit enters the comparison.
 
+**Result (5,220 single-gene fits, none failed; 507 called regulations tested, 142 true and 365 false): the test keeps two thirds of the true and a quarter of the false regulations; the list improves, about as much as with two slots.**
+
+| | kept by the test |
+|---|---|
+| called true regulations | 94 of 142 (0.66) |
+| called false regulations | 84 of 365 (**0.23**; the level of the test is 0.09) |
+| AUROC of z, true against false among the called | 0.758 (median z 2.30 true, 0.69 false) |
+
+| regulations per run (14.2 true) | true | false | precision | recall | F1 |
+|---|---|---|---|---|---|
+| all that GREMA calls (3 slots) | 9.5 | 24.3 | 0.28 | 0.67 | 0.39 |
+| **kept by the test** | 6.3 | 5.6 | **0.53** | 0.44 | **0.48** |
+| for comparison: 2 slots, no test (section 5) | 8.6 | 11.2 | 0.43 | 0.61 | 0.51 |
+
+- **The number of regulators per gene now comes from the data**: after the test 40 gene-runs have no regulator, 58 one, 37 two, 14 three, 1 four (before: 3 to 5 for every gene). For the 12 genes without a regulator, 25 of the 122 called regulations stay (0.20).
+- **The test is not at its level**: 23% of the false regulations pass where 9% is expected, and also the false ones that are neither a reverse edge, nor indirect, nor targets of a common regulator pass at 24% (39 of 165; reverse 19 of 86, a directed path 17 of 94, common regulator 9 of 20).
+  So the excess is not explained by informative indirect relations. A likely cause, **not tested**: the series of one experiment share the state of that experiment (in DREAM4 every series has its own perturbation), so the real series of any gene of the same experiment fit better than series from another experiment; the exchange of j between experiments destroys this as well as the regulation.
+- **Cost against gain**: 5,220 fits (about 6 hours on 18 cores for 15 runs of a 10-gene network) raise the F1 from 0.39 to 0.48 and the precision from 0.28 to 0.53. The plain choice of 2 slots reaches an F1 of 0.51 for nothing (lower precision, higher recall). The test was not run on the 2-slot results.
+- Not tried (choices after the result): a stricter level or more permutations, a permutation that keeps the experiment (for example a shift in time inside the series), the test on the 2-slot runs.
+
 ## 9. What this adds
 
 - A third data set, next to the Hill simulations and Hackett, on which the scores of GREMA come from the regulation: simulated, but with a generating model that is not the model of GREMA (mRNA and protein, other regulation functions), 5 different networks and 5 perturbation series each. GREMA detects there, without an advantage over dynGENIE3.
 - GREMA calls as many regulations on experiment-permuted data as on the real data (33 per run), and a threshold on the vote score from the permutation control keeps nothing (section 6): the list of called regulations has no control of false positives; only the ranking carries the information.
 - A per-gene comparison of the fit with the permutation control tells the genes that have no regulator (0 of 36 pass, AUROC 0.78), a first quantity of GREMA that is calibrated against a null; as a filter of the list it trades true for false regulations without a gain (section 7).
+- A conditional permutation test of every called regulation makes the number of regulators per gene depend on the data and raises the precision of the list from 0.28 to 0.53 (F1 0.39 to 0.48), but it lets 23% of the false regulations pass (level 0.09) and costs 5,220 fits; two slots give a similar F1 for nothing (section 8).
 - The signs are right there (section 4), for the edges whose sign can be derived from the knockouts. It says nothing about real data or about 100 genes (not run; three inputs must be replaced first).
 
 ## Limits
