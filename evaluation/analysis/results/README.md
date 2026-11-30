@@ -134,4 +134,8 @@ The raw RNA-seq and ATAC-seq data are internal and not in the repository.
 `sim_nonhill/<hill|or|bell|delay|linear>_s<1|4>/seed<1-6>/` (`sim_nonhill.py`: `train.txt`, `heldout.txt`, `know.txt`, `gold.tsv`, `signs.tsv`, `summary.txt`), `runs/<form>_s<series>_seed<k>/out/{G1..G5.txt,final_results.txt}` (GREMA, no prior knowledge, `-f 1 -g 500`)
 and `dyn/<form>_s<series>/seed<k>/seed<m>/final_results.txt` (dynGENIE3, random forest, 5 seeds).
 `python3 evaluation/analysis/scripts/eval_nonhill.py <unpacked>/sim_nonhill --dyn <unpacked>/sim_nonhill/dyn` prints the tables of the report.
+## `irma_sign_diagnosis_results.tgz` (IRMA signs with the true structure told, see `evaluation/analysis/SIGN_DIAGNOSIS_REPORT.md`)
+
+`irma_sign_diagnosis/know/` (`irma_oracle_knowledge.py`: `know_unknown_signs.txt` and `know_loo_<TF>_<GENE>.txt`), `runs/<on|off>_<unknown_signs|loo_<TF>_<GENE>>_r<1-5>/out/final_results.txt` (GREMA, `-f 1 -g 500`), `jobs.txt`.
+`python3 evaluation/analysis/scripts/eval_irma_oracle.py <unpacked>/irma_sign_diagnosis/runs` prints the table of the report; `irma_sign_oracle_linear.py --grema <unpacked>/irma_sign_diagnosis/runs` the regression and the comparison with GREMA.
 
