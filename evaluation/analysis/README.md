@@ -31,6 +31,7 @@ evaluation/
 | [HMSC_FEASIBILITY_REPORT.md](HMSC_FEASIBILITY_REPORT.md) | Can GREMA build a GRN from the internal hMSC time series (RNA-seq + ATAC-seq footprints, 1 series of 5 points)? No: nothing that uses the dynamics recovers the 11 TRRUST pairs; a footprint prior is weakly informative (odds ratio 2.7); changes that could matter. | `hmsc_feasibility_results.tgz` |
 | [IRMA_PREDICTION_REPORT.md](IRMA_PREDICTION_REPORT.md) | Does the model fitted on IRMA switch-on predict switch-off (and the reverse)? No: skill -4.7 free-running, worse than persistence; in-sample 0.95. The model has no external input. | `irma_predict_results.tgz` |
 | [INPUT_TERM_DESIGN.md](INPUT_TERM_DESIGN.md), [INPUT_TERM_REPORT.md](INPUT_TERM_REPORT.md) | An external input for HFODE (`-input`): design, implementation and tests. Works on simulated data with a known input (input edges AUROC 0.95, signs 15/15, held-out condition skill 0.92); no improvement on real IRMA and SOS. | `input_term_results.tgz` |
+| [NONHILL_FORM_REPORT.md](NONHILL_FORM_REPORT.md) | Is the limit of GREMA the Hill form or the data? Simulations with an OR gate, non-monotone, delayed (protein stage) and linear regulation: with 4 series the Hill fit tolerates all but the delay; with 1 series the misspecified forms lose 0.09-0.22 AUROC. | `sim_nonhill_results.tgz` |
 
 ## Main findings (details and limits in the reports)
 
@@ -52,6 +53,7 @@ evaluation/
 | hMSC (RNA-seq + ATAC-seq) | `hmsc_prep.py` (inputs, TRRUST gold standard, footprint prior), `hmsc_prior_enrichment.py`, `hmsc_baselines.py`, `hmsc_time_control.py`, `hmsc_diagnose.py` |
 | Prediction | `predict_irma.py` (free-running simulation of the fitted HFODE model on another condition, baselines) |
 | External input | `make_input.py` (input rows from a table of start times and levels), `grema_simulate.py` (simulate a fitted model for a new condition), `sim_input_net.py`, `eval_input_sim.py` (simulation with a known input), `prep_sos_input.py`, `eval_sos_input.py` (SOS with the UV dose), `check_input_regression.sh` (no change without `-input`), `check_data.py --input` |
+| Non-Hill forms | `sim_nonhill.py` (the IRMA topology with an OR gate, a bell, a protein stage or linear regulation), `eval_nonhill.py` |
 
 Python scripts need numpy, scipy and scikit-learn; `hsic_prefilter.py` also pyHSICLasso; `dyngenie3_runner.py` needs the dynGENIE3 code and was run in a pixi environment (see `METHODS_REPORT.md`).
 

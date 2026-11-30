@@ -129,4 +129,9 @@ The raw RNA-seq and ATAC-seq data are internal and not in the repository.
 `input_term/irma_input_example/` (the joint profiles of switch-on and switch-off with 16, 12 and 8 points, with and without the input U1, the knowledge files, `runs/{in,no}{16,12,8}_r<k>/out/...`);
 `input_term/sos_input_dose/<loeo1-4|to20|to5>/` (`prep_sos_input.py`: train and test profiles for every shape of the input, knowledge files) and `runs/<fold>_<noinput|decay10|rev10>_r<k>/out/...`.
 `python3 evaluation/analysis/scripts/eval_input_sim.py <unpacked>/input_term/sim_input`, `eval_sos_input.py <unpacked>/input_term/sos_input_dose` and `examples/irma_input/forecast.py <unpacked>/input_term/irma_input_example/joint16_input.txt <unpacked>/input_term/irma_input_example/runs 8` print the tables of the report.
+## `sim_nonhill_results.tgz` (regulation functions that are not Hill products, see `evaluation/analysis/NONHILL_FORM_REPORT.md`)
+
+`sim_nonhill/<hill|or|bell|delay|linear>_s<1|4>/seed<1-6>/` (`sim_nonhill.py`: `train.txt`, `heldout.txt`, `know.txt`, `gold.tsv`, `signs.tsv`, `summary.txt`), `runs/<form>_s<series>_seed<k>/out/{G1..G5.txt,final_results.txt}` (GREMA, no prior knowledge, `-f 1 -g 500`)
+and `dyn/<form>_s<series>/seed<k>/seed<m>/final_results.txt` (dynGENIE3, random forest, 5 seeds).
+`python3 evaluation/analysis/scripts/eval_nonhill.py <unpacked>/sim_nonhill --dyn <unpacked>/sim_nonhill/dyn` prints the tables of the report.
 
