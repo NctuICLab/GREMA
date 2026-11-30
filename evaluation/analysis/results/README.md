@@ -112,3 +112,41 @@ The TFs ranked 11-20 (`hackett_prep.py ... --skip-tfs 10`): `inputs/` (`expressi
 `irma_topology_hfode/`: data simulated with HFODE on the IRMA topology (`data_r<1|5>_s<k>.txt`, `sim_gen.py <seed> <replicates> 0.05`), `signs.tsv` (8 signed edges), `runs/r<replicates>_s<k>/final_results.txt` (GREMA default settings);
 `irma_like/p<P>i<I>t<T>/seed<k>/` (data, knowledge, gold and signs of the IRMA-like simulation, `sim_irma_like.py <dir> <seed> --protein P --input I --posttrans T`) and `irma_like/runs/p<P>i<I>t<T>_s<k>/final_results.txt`.
 `python3 evaluation/analysis/scripts/eval_irma_like.py <the unpacked archive>/irma_like` prints the table of the report; `eval_signs_real.py <signs.tsv> label=<glob>` gives the signs of the first experiment; `linear_signs_irma.py` the linear model on the real data.
+
+## `hmsc_feasibility_results.tgz` (hMSC time series, see `evaluation/analysis/HMSC_FEASIBILITY_REPORT.md`)
+
+`hmsc/runx2/`, `hmsc/multi150/`: `expression.txt` (log2 TPM scaled to [0.01, 1], 5 days), `knowledge_atac.txt` (footprint prior), `knowledge_all.txt` (multi150), `gold.tsv` (TF GENE gold atac_candidate sign), `gold3.tsv` (3 columns for `eval_runs.py`), `names.tsv`, `summary.txt`;
+`hmsc/multi150/runs/<atac_r1-5|all_r1-3|shuf1-3_atac>/out/final_results.txt`, `shuf/expression_shuf*.txt` (time-shuffled inputs), `dyn_rf/`, `dyn_rf_atac/` (dynGENIE3, 5 seeds).
+`python3 evaluation/analysis/scripts/eval_runs.py --gold hmsc/multi150/gold3.tsv "all=hmsc/multi150/runs/all_r*/out/final_results.txt" ...` gives the table of the report; `hmsc_baselines.py hmsc/multi150`, `hmsc_time_control.py` and `hmsc_diagnose.py` the other numbers.
+The raw RNA-seq and ATAC-seq data are internal and not in the repository.
+## `irma_predict_results.tgz` (prediction of one IRMA condition from the other, see `evaluation/analysis/IRMA_PREDICTION_REPORT.md`)
+
+`irma_predict/<on|off>_<def|div2>_r<1-5>/out/{G1..G5.txt,final_results.txt}` (30 runs per gene: b, TransMax, n(1..5), k(1..5), degrade, fitness, one trailing field) and `jobs.txt`.
+`python3 evaluation/analysis/scripts/predict_irma.py <unpacked>/irma_predict` prints the table of the report (it reads the IRMA inputs of `input/IRMA`).
+## `input_term_results.tgz` (the external input, see `evaluation/analysis/INPUT_TERM_REPORT.md`)
+
+`input_term/sim_input/seed<1-10>/` (`sim_input_net.py`: `train_input.txt`, `train_noinput.txt`, `train_const.txt`, `train_shuf.txt`, `heldout.txt`, knowledge files, `gold.tsv`, `signs.tsv`) and `runs/seed<k>_<input|noinput|const|shuf>/out/{G*.txt,final_results.txt}`;
+`input_term/irma_input_example/` (the joint profiles of switch-on and switch-off with 16, 12 and 8 points, with and without the input U1, the knowledge files, `runs/{in,no}{16,12,8}_r<k>/out/...`);
+`input_term/sos_input_dose/<loeo1-4|to20|to5>/` (`prep_sos_input.py`: train and test profiles for every shape of the input, knowledge files) and `runs/<fold>_<noinput|decay10|rev10>_r<k>/out/...`.
+`python3 evaluation/analysis/scripts/eval_input_sim.py <unpacked>/input_term/sim_input`, `eval_sos_input.py <unpacked>/input_term/sos_input_dose` and `examples/irma_input/forecast.py <unpacked>/input_term/irma_input_example/joint16_input.txt <unpacked>/input_term/irma_input_example/runs 8` print the tables of the report.
+## `sim_nonhill_results.tgz` (regulation functions that are not Hill products, see `evaluation/analysis/NONHILL_FORM_REPORT.md`)
+
+`sim_nonhill/<hill|or|bell|delay|linear>_s<1|4>/seed<1-6>/` (`sim_nonhill.py`: `train.txt`, `heldout.txt`, `know.txt`, `gold.tsv`, `signs.tsv`, `summary.txt`), `runs/<form>_s<series>_seed<k>/out/{G1..G5.txt,final_results.txt}` (GREMA, no prior knowledge, `-f 1 -g 500`)
+and `dyn/<form>_s<series>/seed<k>/seed<m>/final_results.txt` (dynGENIE3, random forest, 5 seeds).
+`python3 evaluation/analysis/scripts/eval_nonhill.py <unpacked>/sim_nonhill --dyn <unpacked>/sim_nonhill/dyn` prints the tables of the report.
+## `irma_sign_diagnosis_results.tgz` (IRMA signs with the true structure told, see `evaluation/analysis/SIGN_DIAGNOSIS_REPORT.md`)
+
+`irma_sign_diagnosis/know/` (`irma_oracle_knowledge.py`: `know_unknown_signs.txt` and `know_loo_<TF>_<GENE>.txt`), `runs/<on|off>_<unknown_signs|loo_<TF>_<GENE>>_r<1-5>/out/final_results.txt` (GREMA, `-f 1 -g 500`), `jobs.txt`.
+`python3 evaluation/analysis/scripts/eval_irma_oracle.py <unpacked>/irma_sign_diagnosis/runs` prints the table of the report; `irma_sign_oracle_linear.py --grema <unpacked>/irma_sign_diagnosis/runs` the regression and the comparison with GREMA.
+## `sim_augment_results.tgz` (augmented data against real series, see `evaluation/analysis/AUGMENTATION_REPORT.md`)
+
+`sim_augment/seed<1-5>/` (`sim_aug_prep.py`: `s1.txt` .. `s4.txt`, `heldout.txt`, `know.txt`, `gold.tsv`, `signs.tsv`, `gp/in_<0-9>.txt` = the GP samples of `s1.txt`) and
+`runs/seed<k>_<s1|s2|s3|s4|p3|p9|gp0..gp9>/out/{G*.txt,final_results.txt}` (GREMA, `-f 1 -g 500`; `p3`, `p9` = `s1.txt` with `-perturb 3` / `-perturb 9 -noise 0.03`), `jobs.txt`.
+`python3 evaluation/analysis/scripts/eval_augment.py <unpacked>/sim_augment` prints the table of the report.
+## `dream4_size10_results.tgz` (DREAM4 in silico size 10, see `evaluation/analysis/DREAM4_REPORT.md`)
+
+`dream4_size10/runs/net<1-5>_r<1-3>/out/final_results.txt` (GREMA, no prior knowledge, `-f 1 -g 500`), `runs/net<n>_perm<1-2>/...` (GREMA on the experiment-permuted inputs `perm/net<n>_perm<p>.txt`),
+`dyn_rf/net<n>/seed<0-4>/`, `dyn_et/...` (dynGENIE3), `dyn_rf_perm/net<n>_perm<1-10>/seed0/` (on `dynperm/net<n>_perm<p>.txt`), `jobs.txt`. The inputs and gold standards are those of the repository (`input/Dream4_10_*`, `evaluation/gold_standards/10/`).
+`runs_slot2/net<n>_s2_r<1-3>/out/final_results.txt` are the runs with 2 slots (`GREMA_SLOT_DIV=4`). The runs `runs/net<n>_perm<1-10>` are the 10 experiment-permuted controls of every network; `runs/*/out/G<i>.txt` (the 30 GA runs of every gene) are included for `eval_dream4_null.py` and `eval_dream4_genefit.py`. `perreg/fits.tsv` holds the 5,220 fits of `dream4_perreg_fit.py` (run, gene, regulator, permutation, best fitness) for `eval_dream4_perreg.py`.
+`python3 evaluation/analysis/scripts/eval_dream4.py <unpacked>/dream4_size10` prints the table of the report. `eval_dream4_slots.py <unpacked>/dream4_size10` compares 3 and 2 slots; `dream4_signs.py <Bioconductor data> <unpacked>/dream4_size10` the signs.
+
