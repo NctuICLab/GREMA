@@ -123,4 +123,10 @@ The raw RNA-seq and ATAC-seq data are internal and not in the repository.
 
 `irma_predict/<on|off>_<def|div2>_r<1-5>/out/{G1..G5.txt,final_results.txt}` (30 runs per gene: b, TransMax, n(1..5), k(1..5), degrade, fitness, one trailing field) and `jobs.txt`.
 `python3 evaluation/analysis/scripts/predict_irma.py <unpacked>/irma_predict` prints the table of the report (it reads the IRMA inputs of `input/IRMA`).
+## `input_term_results.tgz` (the external input, see `evaluation/analysis/INPUT_TERM_REPORT.md`)
+
+`input_term/sim_input/seed<1-10>/` (`sim_input_net.py`: `train_input.txt`, `train_noinput.txt`, `train_const.txt`, `train_shuf.txt`, `heldout.txt`, knowledge files, `gold.tsv`, `signs.tsv`) and `runs/seed<k>_<input|noinput|const|shuf>/out/{G*.txt,final_results.txt}`;
+`input_term/irma_input_example/` (the joint profiles of switch-on and switch-off with 16, 12 and 8 points, with and without the input U1, the knowledge files, `runs/{in,no}{16,12,8}_r<k>/out/...`);
+`input_term/sos_input_dose/<loeo1-4|to20|to5>/` (`prep_sos_input.py`: train and test profiles for every shape of the input, knowledge files) and `runs/<fold>_<noinput|decay10|rev10>_r<k>/out/...`.
+`python3 evaluation/analysis/scripts/eval_input_sim.py <unpacked>/input_term/sim_input`, `eval_sos_input.py <unpacked>/input_term/sos_input_dose` and `examples/irma_input/forecast.py <unpacked>/input_term/irma_input_example/joint16_input.txt <unpacked>/input_term/irma_input_example/runs 8` print the tables of the report.
 
