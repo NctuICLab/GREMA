@@ -234,6 +234,7 @@ void IGA::initialIGA()
         
     DoMutationIndex =   new int[PARAM_NUM];
     OA->Create(PARAM_NUM, NO_REG);
+    OA->SetAllowEmptyMask(hill->PenaltyMode() != 0);
     //OA->DisplayOATable();
 }
 void IGA::RangeVariable()
@@ -389,7 +390,8 @@ void IGA::run(int run)
     ModelParameters[runnow][NumGeneParam+1] = obj->best_cc;
 }
 //Random slot mask: every free slot is on with probability 1/2, the confirmed slots are always on,
-//and the mask is never empty (like the former rand()%MaxMask | NumFixedLinks).
+//and the mask is never empty (like the former rand()%MaxMask | NumFixedLinks), except with a penalty on the
+//regulators (config "penalty bic|aic"): then a gene without any regulator is a valid model.
 unsigned long long IGA::RandomMask()
 {
     unsigned long long m;
@@ -399,7 +401,7 @@ unsigned long long IGA::RandomMask()
             if(RandomInt(2))
                 m |= (1ULL << b);
         m |= knowledge->NumFixedLinks;
-    }while(NO_REG > 0 && m == 0);
+    }while(NO_REG > 0 && m == 0 && hill->PenaltyMode() == 0);
     return m;
 }
 //Draw n of a regulator gene `gene` within the sign range prescribed by the knowledge

@@ -9,6 +9,7 @@ public:
 	//COrthogonalArray(Objfunction *objection);
     COrthogonalArray();
 	~COrthogonalArray();
+    void SetAllowEmptyMask(bool v) { m_AllowEmptyMask = v; }
 	//param: chromosome length; nslots: number of regulator slots (layout
 	//loc(s)|n(s) s=0..N-1, k(s) s=0..N-1, b, TransMax, degrade, mask)
 	void    Create(unsigned int param, int nslots);
@@ -40,6 +41,7 @@ private:
     std::vector< std::vector<unsigned int> > m_Blocks;
     std::vector<int>    m_BlockSlot;//slot of each block (-1: not a slot block)
     int             m_NumSlots;
+    bool            m_AllowEmptyMask;//true with a penalty on the regulators: an individual without an active slot is valid
     void            AssembleBlock(double *row, unsigned int factor, unsigned int parent);
     void            RepairMask(double *row);
     //float           *m_OA_MSE;

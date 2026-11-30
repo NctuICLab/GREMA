@@ -269,6 +269,22 @@ double Objfunction::fitnessValue(double *OneChrom, bool count_cost)//(GeneParamV
     c_c = cc_sum/(double)NumRuns;//mean cc over all replicates
     c_c_fitness = max_cc - c_c;
     totalSum /= (double)NumRuns;
+    //Cost of every active regulator (config "penalty bic|aic"): the BIC / AIC of the squared error written as a factor,
+    //N ln(SSE/N) + p ln N  <=>  SSE * N^(p/N)   and   N ln(SSE/N) + 2p  <=>  SSE * exp(2p/N),
+    //with p = 2 parameters (n, k) for every regulator whose n is not 0 and N = series x (time points - 1) fitted points.
+    //A regulator given as + / - by the knowledge is always active, so it only adds a constant factor.
+    if(hill->PenaltyMode() != 0)
+    {
+        int active = 0;
+        for(j = 0; j < NumTFs; j++)
+            if(OneChrom[j+2] != 0) active++;
+        double npoints = (double)NumRuns * (double)(NumTrials - 1);
+        if(npoints < 1) npoints = 1;
+        if(hill->PenaltyMode() == 1)
+            totalSum *= pow(npoints, 2.0*active/npoints);
+        else
+            totalSum *= exp(4.0*active/npoints);
+    }
     if(cc_mode)
         fitness = totalSum + c_c_fitness;
     else
