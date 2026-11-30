@@ -117,6 +117,6 @@ The TFs ranked 11-20 (`hackett_prep.py ... --skip-tfs 10`): `inputs/` (`expressi
 
 `dream4_size10/runs/net<1-5>_r<1-3>/out/final_results.txt` (GREMA, no prior knowledge, `-f 1 -g 500`), `runs/net<n>_perm<1-2>/...` (GREMA on the experiment-permuted inputs `perm/net<n>_perm<p>.txt`),
 `dyn_rf/net<n>/seed<0-4>/`, `dyn_et/...` (dynGENIE3), `dyn_rf_perm/net<n>_perm<1-10>/seed0/` (on `dynperm/net<n>_perm<p>.txt`), `jobs.txt`. The inputs and gold standards are those of the repository (`input/Dream4_10_*`, `evaluation/gold_standards/10/`).
-`runs_slot2/net<n>_s2_r<1-3>/out/final_results.txt` are the runs with 2 slots (`GREMA_SLOT_DIV=4`).
+`runs_slot2/net<n>_s2_r<1-3>/out/final_results.txt` are the runs with 2 slots (`GREMA_SLOT_DIV=4`). The runs `runs/net<n>_perm<1-10>` are the 10 experiment-permuted controls of every network; `runs/*/out/G<i>.txt` (the 30 GA runs of every gene) are included for `eval_dream4_null.py` and `eval_dream4_genefit.py`.
 `python3 evaluation/analysis/scripts/eval_dream4.py <unpacked>/dream4_size10` prints the table of the report. `eval_dream4_slots.py <unpacked>/dream4_size10` compares 3 and 2 slots; `dream4_signs.py <Bioconductor data> <unpacked>/dream4_size10` the signs.
 

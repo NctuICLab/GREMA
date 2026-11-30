@@ -47,7 +47,7 @@ evaluation/
 | Simulations | `sim_gen.py` (IRMA topology), `sim_sos.py`, `sim_sos_p.py` (SOS with a hidden / measured LexA protein), `sim_signed_net.py` (random signed networks and variants), `sim_protein_net.py` (protein regulators, shared driver), `sim_irma_like.py` (IRMA-like with three switches) |
 | Other methods and filters | `dyngenie3_runner.py` (needs the dynGENIE3 code, see the report), `lasso_prefilter.py`, `hsic_prefilter.py`, `hill_dictionary.py`, `gp_auto.py`, `gp_v2.py` (Gaussian-process augmentation) |
 | Signs and checks of the data | `eval_signs.py`, `eval_sim_variants.py`, `eval_protein_sims.py`, `eval_irma_like.py`, `eval_signs_real.py`, `linear_signs_irma.py`, `check_data.py` |
-| DREAM4 | `dream4_verify_source.py` (the DREAM4 files of the repository against the Bioconductor copy), `eval_dream4.py`, `dream4_signs.py` (signs of the gold edges from the knockout data, and the signs of GREMA against them), `eval_dream4_slots.py` (3 against 2 regulator slots), `eval_dream4_null.py` (a vote threshold from the permutation control: it fails) |
+| DREAM4 | `dream4_verify_source.py` (the DREAM4 files of the repository against the Bioconductor copy), `eval_dream4.py`, `dream4_signs.py` (signs of the gold edges from the knockout data, and the signs of GREMA against them), `eval_dream4_slots.py` (3 against 2 regulator slots), `eval_dream4_null.py` (a vote threshold from the permutation control: it fails), `eval_dream4_genefit.py` (the fit of a gene against its fit on permuted data: finds the genes without a regulator) |
 
 Python scripts need numpy, scipy and scikit-learn; `hsic_prefilter.py` also pyHSICLasso; `dyngenie3_runner.py` needs the dynGENIE3 code and was run in a pixi environment (see `METHODS_REPORT.md`).
 
