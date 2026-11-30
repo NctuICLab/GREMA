@@ -37,6 +37,7 @@ evaluation/
 | [SIGN_DIAGNOSIS_REPORT.md](SIGN_DIAGNOSIS_REPORT.md) | Why are the signs wrong on real IRMA? With the true structure told GREMA is right for only 43-50% of the signs, the sign is the same in every GA run and equals the sign of a linear regression (14/14), and it flips between switch-on and switch-off for 4 of 7 edges: the cause is the data, not the model. | `irma_sign_diagnosis_results.tgz` |
 | [AUGMENTATION_REPORT.md](AUGMENTATION_REPORT.md) | Can augmented data (`-perturb`, GP samples) take the place of real series? No (simulation with a known truth): one more real series gives +0.10 AUROC, the best augmentation +0.04 and an unstable prediction. | `sim_augment_results.tgz` |
 | [DREAM4_REPORT.md](DREAM4_REPORT.md) | DREAM4 size 10 (5 networks): GREMA detects (AUROC 0.73, permuted 0.56), like dynGENIE3 in AUROC (0.74-0.76) and below it in AUPRC (0.36 against 0.51-0.53); signs right for 95% of the called edges (signs derived from the knockouts); 2 slots instead of 3 halve the false regulations (AUPRC 0.43). The size-10 inputs are identical to the official data; **the size-100 inputs of the networks 1, 2 and 4 of the repository are damaged**. | `dream4_size10_results.tgz` |
+| [SPARSITY_PENALTY_DESIGN.md](SPARSITY_PENALTY_DESIGN.md), [SPARSITY_PENALTY_REPORT.md](SPARSITY_PENALTY_REPORT.md) | A cost for every regulator in the fit (`-penalty bic`): on DREAM4 precision 0.28 to 0.52 and F1 0.39 to 0.54, on the Hill simulation false regulations 15.8 to 4.5; still calls regulations on data without regulation (2 of 6 criteria fail); harms IRMA switch-off. | `penalty_results.tgz` |
 
 ## Main findings (details and limits in the reports)
 
@@ -55,6 +56,7 @@ evaluation/
 | Simulations | `sim_gen.py` (IRMA topology), `sim_sos.py`, `sim_sos_p.py` (SOS with a hidden / measured LexA protein), `sim_signed_net.py` (random signed networks and variants), `sim_protein_net.py` (protein regulators, shared driver), `sim_irma_like.py` (IRMA-like with three switches) |
 | Other methods and filters | `dyngenie3_runner.py` (needs the dynGENIE3 code, see the report), `lasso_prefilter.py`, `hsic_prefilter.py`, `hill_dictionary.py`, `gp_auto.py`, `gp_v2.py` (Gaussian-process augmentation) |
 | Signs and checks of the data | `eval_signs.py`, `eval_sim_variants.py`, `eval_protein_sims.py`, `eval_irma_like.py`, `eval_signs_real.py`, `linear_signs_irma.py`, `check_data.py` |
+| Penalty | `eval_penalty.py` (the validation of `-penalty`), `check_penalty_unit.py` (a unit check with a known answer) |
 | hMSC (RNA-seq + ATAC-seq) | `hmsc_prep.py` (inputs, TRRUST gold standard, footprint prior), `hmsc_prior_enrichment.py`, `hmsc_baselines.py`, `hmsc_time_control.py`, `hmsc_diagnose.py` |
 | Prediction | `predict_irma.py` (free-running simulation of the fitted HFODE model on another condition, baselines) |
 | External input | `make_input.py` (input rows from a table of start times and levels), `grema_simulate.py` (simulate a fitted model for a new condition), `sim_input_net.py`, `eval_input_sim.py` (simulation with a known input), `prep_sos_input.py`, `eval_sos_input.py` (SOS with the UV dose), `check_input_regression.sh` (no change without `-input`), `check_data.py --input` |
@@ -91,6 +93,7 @@ The versioned part is `results/*.tgz` (the result files and the inputs needed to
 | `runs/dream4_size10`, `external/dream4_bioc` | the DREAM4 size-10 runs (GREMA, dynGENIE3, permuted controls); the Bioconductor package DREAM4 1.28.0 with the official text files | `DREAM4_REPORT.md` |
 | `runs/sim_input`, `runs/irma/input_example`, `runs/sos/input_dose` | the tests of the external input: the simulation with a known input, IRMA with the medium, SOS with the UV dose | `INPUT_TERM_REPORT.md` |
 | `runs/sim_nonhill`, `runs/sim_augment`, `runs/irma/sign_diagnosis` | the simulations with non-Hill regulation functions; augmented against real series; IRMA with the true structure told | `NONHILL_FORM_REPORT.md`, `AUGMENTATION_REPORT.md`, `SIGN_DIAGNOSIS_REPORT.md` |
+| `runs/penalty` | the runs with `-penalty` (DREAM4 with bic and aic and the permuted controls, the sign simulation, IRMA) | `SPARSITY_PENALTY_REPORT.md` |
 | `logs/` | the launcher logs (`*.out`) | |
 
 

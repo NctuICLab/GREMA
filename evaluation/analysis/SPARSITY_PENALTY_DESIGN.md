@@ -1,6 +1,6 @@
 # Design: a cost for every regulator in the fit of HFODE (`-penalty`)
 
-Status: **design for review, nothing is implemented.** Decisions that need an answer are in section 6.
+Status: **implemented** (`GREMA_main.pl -penalty`, the solver, the tests: `SPARSITY_PENALTY_REPORT.md`). The sections below are the design as it was written; the decisions of section 6 were taken as recommended there.
 
 ## 1. Why
 
