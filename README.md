@@ -226,7 +226,7 @@ perl GREMA_main.pl \
 
 To use the S-system model, add `-m s-system`.
 
-The `output/Dream4_*` directories in this repository already contain the results of GREMA on the DREAM4 networks. Choose a new output directory, otherwise GREMA stops with `This output folder already has the final_results.txt`.
+The `output/Dream4_*` directories in this repository already contain the results of GREMA on the DREAM4 networks. (They were made before the bug fixes; the size-10 inputs are identical to the official DREAM4 data, **the size-100 inputs `input/Dream4_100_{1,2,4}_*` differ from the official files** (15, 1,133 and 2,200 values) and their stored results should not be cited, see [evaluation/analysis/DREAM4_REPORT.md](evaluation/analysis/DREAM4_REPORT.md).) Choose a new output directory, otherwise GREMA stops with `This output folder already has the final_results.txt`.
 
 ## Results of GREMA
 

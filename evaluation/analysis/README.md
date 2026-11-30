@@ -34,6 +34,7 @@ evaluation/
 | [NONHILL_FORM_REPORT.md](NONHILL_FORM_REPORT.md) | Is the limit of GREMA the Hill form or the data? Simulations with an OR gate, non-monotone, delayed (protein stage) and linear regulation: with 4 series the Hill fit tolerates all but the delay; with 1 series the misspecified forms lose 0.09-0.22 AUROC. | `sim_nonhill_results.tgz` |
 | [SIGN_DIAGNOSIS_REPORT.md](SIGN_DIAGNOSIS_REPORT.md) | Why are the signs wrong on real IRMA? With the true structure told GREMA is right for only 43-50% of the signs, the sign is the same in every GA run and equals the sign of a linear regression (14/14), and it flips between switch-on and switch-off for 4 of 7 edges: the cause is the data, not the model. | `irma_sign_diagnosis_results.tgz` |
 | [AUGMENTATION_REPORT.md](AUGMENTATION_REPORT.md) | Can augmented data (`-perturb`, GP samples) take the place of real series? No (simulation with a known truth): one more real series gives +0.10 AUROC, the best augmentation +0.04 and an unstable prediction. | `sim_augment_results.tgz` |
+| [DREAM4_REPORT.md](DREAM4_REPORT.md) | DREAM4 size 10 (5 networks): GREMA detects (AUROC 0.73, permuted 0.56), like dynGENIE3 in AUROC (0.74-0.76) and below it in AUPRC (0.36 against 0.51-0.53); signs right for 95% of the called edges (signs derived from the knockouts); 2 slots instead of 3 halve the false regulations (AUPRC 0.43). The size-10 inputs are identical to the official data; **the size-100 inputs of the networks 1, 2 and 4 of the repository are damaged**. | `dream4_size10_results.tgz` |
 
 ## Main findings (details and limits in the reports)
 
@@ -58,6 +59,7 @@ evaluation/
 | Non-Hill forms | `sim_nonhill.py` (the IRMA topology with an OR gate, a bell, a protein stage or linear regulation), `eval_nonhill.py` |
 | Sign diagnosis | `irma_oracle_knowledge.py` (IRMA knowledge files with the true structure), `eval_irma_oracle.py`, `irma_sign_oracle_linear.py` (regression with the true structure; `--grema` compares it with GREMA) |
 | Augmentation | `sim_aug_prep.py` (a signed network with 5 series: real data s1-s4 and a held-out series), `eval_augment.py` (with `gp_v2.py` and `-perturb`) |
+| DREAM4 | `dream4_verify_source.py` (the DREAM4 files of the repository against the Bioconductor copy), `eval_dream4.py`, `dream4_signs.py` (signs of the gold edges from the knockout data, and the signs of GREMA against them), `eval_dream4_slots.py` (3 against 2 regulator slots), `eval_dream4_null.py` (a vote threshold from the permutation control: it fails), `eval_dream4_genefit.py` (the fit of a gene against its fit on permuted data: finds the genes without a regulator), `dream4_perreg_fit.py`, `eval_dream4_perreg.py` (a conditional permutation test for every called regulation: precision 0.28 to 0.53, not at its level) |
 
 Python scripts need numpy, scipy and scikit-learn; `hsic_prefilter.py` also pyHSICLasso; `dyngenie3_runner.py` needs the dynGENIE3 code and was run in a pixi environment (see `METHODS_REPORT.md`).
 
@@ -84,6 +86,7 @@ The versioned part is `results/*.tgz` (the result files and the inputs needed to
 | `runs/archive_staging` | the staging folders (`pack*`, `unpack*`) from which the archives in `results/` were made and checked; nothing here is needed to continue | `results/README.md` |
 | `runs/hmsc` | the hMSC feasibility trial: `runx2/`, `multi/`, `multi150/` (inputs, GREMA runs `runs/`, dynGENIE3 `dyn_rf*`, time-shuffled inputs `shuf/`) | `HMSC_FEASIBILITY_REPORT.md` |
 | `external/trrust` | TRRUST v2 human TF -> gene pairs (public download, https://www.grnpedia.org/trrust/data/trrust_rawdata.human.tsv) | `HMSC_FEASIBILITY_REPORT.md` |
+| `runs/dream4_size10`, `external/dream4_bioc` | the DREAM4 size-10 runs (GREMA, dynGENIE3, permuted controls); the Bioconductor package DREAM4 1.28.0 with the official text files | `DREAM4_REPORT.md` |
 | `logs/` | the launcher logs (`*.out`) | |
 
 

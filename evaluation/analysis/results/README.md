@@ -143,4 +143,10 @@ and `dyn/<form>_s<series>/seed<k>/seed<m>/final_results.txt` (dynGENIE3, random 
 `sim_augment/seed<1-5>/` (`sim_aug_prep.py`: `s1.txt` .. `s4.txt`, `heldout.txt`, `know.txt`, `gold.tsv`, `signs.tsv`, `gp/in_<0-9>.txt` = the GP samples of `s1.txt`) and
 `runs/seed<k>_<s1|s2|s3|s4|p3|p9|gp0..gp9>/out/{G*.txt,final_results.txt}` (GREMA, `-f 1 -g 500`; `p3`, `p9` = `s1.txt` with `-perturb 3` / `-perturb 9 -noise 0.03`), `jobs.txt`.
 `python3 evaluation/analysis/scripts/eval_augment.py <unpacked>/sim_augment` prints the table of the report.
+## `dream4_size10_results.tgz` (DREAM4 in silico size 10, see `evaluation/analysis/DREAM4_REPORT.md`)
+
+`dream4_size10/runs/net<1-5>_r<1-3>/out/final_results.txt` (GREMA, no prior knowledge, `-f 1 -g 500`), `runs/net<n>_perm<1-2>/...` (GREMA on the experiment-permuted inputs `perm/net<n>_perm<p>.txt`),
+`dyn_rf/net<n>/seed<0-4>/`, `dyn_et/...` (dynGENIE3), `dyn_rf_perm/net<n>_perm<1-10>/seed0/` (on `dynperm/net<n>_perm<p>.txt`), `jobs.txt`. The inputs and gold standards are those of the repository (`input/Dream4_10_*`, `evaluation/gold_standards/10/`).
+`runs_slot2/net<n>_s2_r<1-3>/out/final_results.txt` are the runs with 2 slots (`GREMA_SLOT_DIV=4`). The runs `runs/net<n>_perm<1-10>` are the 10 experiment-permuted controls of every network; `runs/*/out/G<i>.txt` (the 30 GA runs of every gene) are included for `eval_dream4_null.py` and `eval_dream4_genefit.py`. `perreg/fits.tsv` holds the 5,220 fits of `dream4_perreg_fit.py` (run, gene, regulator, permutation, best fitness) for `eval_dream4_perreg.py`.
+`python3 evaluation/analysis/scripts/eval_dream4.py <unpacked>/dream4_size10` prints the table of the report. `eval_dream4_slots.py <unpacked>/dream4_size10` compares 3 and 2 slots; `dream4_signs.py <Bioconductor data> <unpacked>/dream4_size10` the signs.
 
