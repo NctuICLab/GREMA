@@ -96,7 +96,19 @@ A threshold on the vote of a single run therefore cannot tell a regulation from 
 
 What would be needed instead (not done): a score that is compared with the null **for the same pair or the same gene** (how much better the fit of the gene is with the regulator than without, against the same quantity on permuted data), or a penalty for an additional regulator inside the fit. Both are changes of the method, not of a threshold.
 
-## 7. What this adds
+## 7. Does a gene have any regulator? A per-gene comparison of the fit with the permutation control (`eval_dream4_genefit.py`)
+
+**The rule, written and committed before anything was computed** (offline, from the result files that exist; the gold standard is not used in the rule):
+
+- Statistic of a gene in a run: **F = the lowest fitness of its 30 GA runs in the final model** (`out/G<i>.txt`, the column before the last; fitness `-f 1`, lower = better fit).
+- Null of the gene: F of the same gene in each of the **10 runs on experiment-permuted copies** of the network. The permutation keeps the own time courses of the gene (the same set of series) and destroys their coupling to the other genes, so a gene whose regulators carry information should be fitted better on the real data than on any permuted copy.
+- Decision: the gene **has a regulator** in a real run when F is lower than **all 10** null values (rank 1 of 11, one-sided p = 0.09); otherwise all the regulations that GREMA calls for the gene are dropped. One rule, not varied.
+- Reported whatever the outcome, for the 15 real runs with 3 slots (150 gene-runs; 38 of the 50 genes have at least one regulator in the gold standard, 12 have none):
+  the genes flagged among those with and without a regulator (sensitivity, specificity); the AUROC of z = (mean of the null - F) / sd of the null for the label "has a regulator";
+  the true and false regulations per run, precision and recall before and after; and the calibration without the gold standard: each permuted run against the other 9 (the share of genes flagged, expected 10%).
+- Known weaknesses, stated in advance: the real runs were looked at before (sections 3-6); the rule decides for a whole gene, not for a pair (a per-pair contrast of the fitness was tried before and was worse than the vote, `METHODS_REPORT.md` section 3); 10 null values give a coarse p value.
+
+## 8. What this adds
 
 - A third data set, next to the Hill simulations and Hackett, on which the scores of GREMA come from the regulation: simulated, but with a generating model that is not the model of GREMA (mRNA and protein, other regulation functions), 5 different networks and 5 perturbation series each. GREMA detects there, without an advantage over dynGENIE3.
 - GREMA calls as many regulations on experiment-permuted data as on the real data (33 per run), and a threshold on the vote score from the permutation control keeps nothing (section 6): the list of called regulations has no control of false positives; only the ranking carries the information.
