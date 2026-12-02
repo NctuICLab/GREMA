@@ -16,6 +16,7 @@ Model::Model()//initialization
     NumTF = -1;//-1: not given in the file, defaults to NumVar after reading
     //Nochange is the early-stop threshold (generations without improvement).  Default: never stop early.
     Nochange = INT_MAX/2;
+    penalty_mode = 0;
     m_GeneIndex = 0;
     //CheckIndex = 0;
 	//experiment
@@ -394,6 +395,18 @@ int Model::ReadInitFromFile(char* filename)
             //printf("delta_s=%f\n",delta_s);
 		}
          */
+        else if(strcmp(token, "penalty") == 0)
+        {
+            token = NeedTok(strtok(NULL, "\t\r\n #"),"penalty");
+            if(strcmp(token, "none") == 0) penalty_mode = 0;
+            else if(strcmp(token, "bic") == 0) penalty_mode = 1;
+            else if(strcmp(token, "aic") == 0) penalty_mode = 2;
+            else
+            {
+                fprintf(stderr, "config: penalty must be none, bic or aic, got '%s'\n",token);
+                exit(1);
+            }
+        }
         else if(strcmp(token, "nochange") == 0)
         {
             token = strtok(NULL, "\t\r\n #");

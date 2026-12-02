@@ -6,6 +6,7 @@ COrthogonalArray::COrthogonalArray()
 {
 	m_OA = NULL;
     m_NumSlots = 0;
+    m_AllowEmptyMask = false;
     m_flag = NULL;
     m_Parents = NULL;
     m_OATable = NULL;
@@ -163,10 +164,10 @@ void COrthogonalArray::AssembleBlock(double *row, unsigned int factor, unsigned 
     }
 }
 //An individual with no active slot is not allowed (the GA never creates one): if the
-//recombined mask is empty, activate the first slot.
+//recombined mask is empty, activate the first slot. With a penalty on the regulators the empty mask is a valid model.
 void COrthogonalArray::RepairMask(double *row)
 {
-    if(m_NumSlots <= 0) return;
+    if(m_NumSlots <= 0 || m_AllowEmptyMask) return;
     unsigned long long all = (1ULL << m_NumSlots) - 1;
     unsigned long long cur = (unsigned long long)row[m_NumParameters-1];
     if((cur & all) == 0)

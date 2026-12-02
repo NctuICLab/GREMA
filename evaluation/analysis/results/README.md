@@ -150,3 +150,15 @@ and `dyn/<form>_s<series>/seed<k>/seed<m>/final_results.txt` (dynGENIE3, random 
 `runs_slot2/net<n>_s2_r<1-3>/out/final_results.txt` are the runs with 2 slots (`GREMA_SLOT_DIV=4`). The runs `runs/net<n>_perm<1-10>` are the 10 experiment-permuted controls of every network; `runs/*/out/G<i>.txt` (the 30 GA runs of every gene) are included for `eval_dream4_null.py` and `eval_dream4_genefit.py`. `perreg/fits.tsv` holds the 5,220 fits of `dream4_perreg_fit.py` (run, gene, regulator, permutation, best fitness) for `eval_dream4_perreg.py`.
 `python3 evaluation/analysis/scripts/eval_dream4.py <unpacked>/dream4_size10` prints the table of the report. `eval_dream4_slots.py <unpacked>/dream4_size10` compares 3 and 2 slots; `dream4_signs.py <Bioconductor data> <unpacked>/dream4_size10` the signs.
 
+## `penalty_results.tgz` (the option `-penalty`, see `evaluation/analysis/SPARSITY_PENALTY_REPORT.md`)
+
+`penalty/runs/<name>/out/final_results.txt` for `d4_net<1-5>_<bic|aic>_r<1-3>`, `d4_net<1-3>_none_r1` (no penalty, the new solver), `d4_net<n>_bic_perm<1-10>` (the experiment-permuted inputs of `dream4_size10_results.tgz`),
+`sim_net<1-5>_bic_r<1-2>` (the networks of `sign_simulation_results.tgz`), `irma_<on|off>_bic_r<1-5>`; `jobs.txt`.
+`eval_penalty.py RUNS_ROOT` needs the runs without a penalty next to it. Unpack into one directory `RUNS_ROOT`: `dream4_size10_results.tgz`, `penalty_results.tgz` and `irma_predict_results.tgz` directly, and `sign_simulation_results.tgz` into `RUNS_ROOT/sim_signed/`; then `python3 evaluation/analysis/scripts/eval_penalty.py RUNS_ROOT` prints the tables and the pass marks of the report.
+
+## `dream4_size100_results.tgz` (DREAM4 size 100, see `evaluation/analysis/DREAM4_SIZE100_REPORT.md`)
+
+`dream4_size100/know/list_<1-5>.txt` (the knowledge files in which only the regulators of the gold standard are candidates), `runs/net<1-3>_<list|all>/out/final_results.txt` (GREMA, `-penalty bic`, 3 slots) with `hours.txt` (the run time),
+`dyn_<RF|ET>_<all|list>/net<1-5>/seedmean/final_results.txt` (dynGENIE3: the mean score of the 5 seeds, pairs with a score above 0), `jobs.txt`.
+`python3 evaluation/analysis/scripts/eval_dream4_size100.py <unpacked>/dream4_size100` prints the tables of the report.
+

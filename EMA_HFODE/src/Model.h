@@ -24,6 +24,8 @@ public:
 	int NumRuns() const { return NumRun; }
 	int NumTrials() const { return NumTrial; }
     int NumNochange() const { return Nochange;}
+    //cost of every active regulator in the fitness: 0 = none, 1 = BIC, 2 = AIC (config line "penalty none|bic|aic")
+    int PenaltyMode() const { return penalty_mode; }
 	bool DoPerturbation() const { return DoPerturb; }
 	int NumPerturbationSet() const { return NumPerturb; }
     bool IsAddOriginalNoise() const { return IsAddOriNoise; }
@@ -126,6 +128,7 @@ private:
 	int NumRun; //num of Runs
 	int NumTrial; //num of trial(time point)
     int Nochange;
+    int penalty_mode;
     //range of variables
     //double deltat_up;
     //double deltat_down;
