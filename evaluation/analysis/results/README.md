@@ -156,3 +156,9 @@ and `dyn/<form>_s<series>/seed<k>/seed<m>/final_results.txt` (dynGENIE3, random 
 `sim_net<1-5>_bic_r<1-2>` (the networks of `sign_simulation_results.tgz`), `irma_<on|off>_bic_r<1-5>`; `jobs.txt`.
 `eval_penalty.py RUNS_ROOT` needs the runs without a penalty next to it. Unpack into one directory `RUNS_ROOT`: `dream4_size10_results.tgz`, `penalty_results.tgz` and `irma_predict_results.tgz` directly, and `sign_simulation_results.tgz` into `RUNS_ROOT/sim_signed/`; then `python3 evaluation/analysis/scripts/eval_penalty.py RUNS_ROOT` prints the tables and the pass marks of the report.
 
+## `dream4_size100_results.tgz` (DREAM4 size 100, see `evaluation/analysis/DREAM4_SIZE100_REPORT.md`)
+
+`dream4_size100/know/list_<1-5>.txt` (the knowledge files in which only the regulators of the gold standard are candidates), `runs/net<1-3>_<list|all>/out/final_results.txt` (GREMA, `-penalty bic`, 3 slots) with `hours.txt` (the run time),
+`dyn_<RF|ET>_<all|list>/net<1-5>/seedmean/final_results.txt` (dynGENIE3: the mean score of the 5 seeds, pairs with a score above 0), `jobs.txt`.
+`python3 evaluation/analysis/scripts/eval_dream4_size100.py <unpacked>/dream4_size100` prints the tables of the report.
+
